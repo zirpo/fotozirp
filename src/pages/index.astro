@@ -118,7 +118,12 @@ const sortedPosts = allPosts.sort((a, b) => b.data.date.valueOf() - a.data.date.
       if (post.lens) parts.push(post.lens);
       const settings = [post.aperture, post.shutter, post.iso ? `ISO ${post.iso}` : ''].filter(Boolean);
       if (settings.length) parts.push(settings.join(' · '));
-      document.getElementById('lb-meta').innerHTML = parts.map(p => `<span>${p}</span>`).join('');
+      const meta = document.getElementById('lb-meta');
+      meta.replaceChildren(...parts.map(text => {
+        const span = document.createElement('span');
+        span.textContent = text;
+        return span;
+      }));
     }
 
     // Shuffle gallery on each page load
