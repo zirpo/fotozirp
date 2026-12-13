@@ -4,7 +4,7 @@ A minimalist photography portfolio built with [Astro](https://astro.build) and T
 
 ## Features
 
-- Masonry grid gallery with grayscale images
+- Masonry grid gallery (images shown in original colors)
 - Lightbox detail view with prev/next navigation and keyboard support
 - Randomized image order on each page load
 - Photography metadata display (camera, lens, settings)
@@ -15,7 +15,7 @@ A minimalist photography portfolio built with [Astro](https://astro.build) and T
 
 | Command           | Action                                      |
 | :---------------- | :------------------------------------------ |
-| `npm install`     | Install dependencies                        |
+| `npm install`     | Install dependencies (Node >= 22.23.4)      |
 | `npm run dev`     | Start local dev server at `localhost:4321`   |
 | `npm run build`   | Build production site to `./dist/`           |
 | `npm run preview` | Preview production build locally             |
