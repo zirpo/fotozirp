@@ -14,7 +14,7 @@ const tiles = [
 ---
 
 <Page>
-  {latest && <NoteEntry note={latest} limit={5} />}
+  {latest && <NoteEntry note={latest} linkTitle />}
 
   <section class="mt-28 grid md:grid-cols-2 gap-6 md:gap-10">
     {tiles.map((t) => (

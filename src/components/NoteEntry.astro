@@ -1,8 +1,7 @@
 ---
 // One Field Notes entry: photos left, text block right (text first on phones).
-const { note, limit, heading = 'h1' } = Astro.props;
+const { note, linkTitle = false, heading = 'h1' } = Astro.props;
 const { title, date, draft, cover, photos, facts } = note.data;
-const shown = limit ? [cover, ...photos.filter((p) => p !== cover)].slice(0, limit) : photos;
 const day = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const Heading = heading;
 ---
@@ -12,7 +11,9 @@ const Heading = heading;
     <p class="font-label text-[11px] uppercase tracking-[0.2em] text-outline m-0">
       Field Notes · {day}{draft && ' · Draft'}
     </p>
-    <Heading class="font-headline text-4xl md:text-6xl font-light italic tracking-tight mt-3 mb-0">{title}</Heading>
+    <Heading class="font-headline text-4xl md:text-6xl font-light italic tracking-tight mt-3 mb-0">
+      {linkTitle ? <a href={`/notes/${note.id}/`} class="no-underline text-on-surface">{title}</a> : title}
+    </Heading>
   </header>
 
   <div class="flex flex-col lg:flex-row gap-10 lg:gap-16">
@@ -28,40 +29,64 @@ const Heading = heading;
     </aside>
 
     <div class="lg:order-1 lg:w-2/3">
-      <div class="grid grid-cols-2 gap-3 md:gap-4">
-        {shown.map((src, i) => (
-          <button type="button" data-zoom={src} class={`p-0 border-0 bg-transparent cursor-zoom-in ${src === cover && i === 0 ? 'col-span-2' : ''}`}>
-            <img src={src} alt={`${title}, frame ${photos.indexOf(src) + 1}`} loading="lazy" class="w-full block" />
-          </button>
-        ))}
-      </div>
-      {limit && (
-        <p class="mt-6 mb-0">
-          <a href={`/notes/${note.id}/`} class="font-label text-[11px] uppercase tracking-[0.2em] text-on-surface">All {photos.length} frames →</a>
-        </p>
-      )}
+      <button type="button" data-open class="group block w-full p-0 border-0 bg-transparent cursor-pointer text-left">
+        <img src={cover} alt={title} class="w-full block" />
+        <span class="block mt-4 font-label text-[11px] uppercase tracking-[0.2em] text-on-surface group-hover:underline underline-offset-4">View all {photos.length} photos →</span>
+      </button>
     </div>
   </div>
 
-  <dialog id="zoom" class="m-auto p-0 border-0 bg-transparent backdrop:bg-white/95 cursor-zoom-out">
-    <img alt="" class="block max-w-[94vw] max-h-[92vh]" />
+  <dialog data-gallery aria-label={`${title}: photos`} class="fixed inset-0 m-0 p-0 border-0 w-full h-full max-w-none max-h-none bg-surface text-on-surface">
+    <div class="sticky top-0 z-10 flex justify-between items-center px-6 md:px-16 py-5 bg-surface/90 backdrop-blur-xl">
+      <button type="button" data-back class="p-0 border-0 bg-transparent cursor-pointer font-label text-[11px] uppercase tracking-[0.2em]">← Back</button>
+      <span data-count class="font-label text-[11px] uppercase tracking-[0.2em] text-outline"></span>
+    </div>
+
+    <div data-grid class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8 content-start px-6 md:px-16 pb-16 max-w-[1400px] mx-auto">
+      {photos.map((src, i) => (
+        <button type="button" data-zoom={i} class="p-0 border-0 bg-transparent cursor-zoom-in">
+          <img src={src} alt={`${title}, frame ${i + 1}`} loading="lazy" class="w-full block" />
+        </button>
+      ))}
+    </div>
+
+    <div data-single hidden class="relative h-[calc(100%-4rem)] px-4 md:px-20 pb-6">
+      <img data-big alt="" class="w-full h-full object-contain" />
+      <button type="button" data-step="-1" aria-label="Previous" class="absolute left-0 md:left-6 top-1/2 -translate-y-1/2 p-4 border-0 bg-transparent cursor-pointer text-3xl">‹</button>
+      <button type="button" data-step="1" aria-label="Next" class="absolute right-0 md:right-6 top-1/2 -translate-y-1/2 p-4 border-0 bg-transparent cursor-pointer text-3xl">›</button>
+    </div>
   </dialog>
 </article>
 
 <script>
-  const box = document.getElementById('zoom') as HTMLDialogElement;
-  const img = box.querySelector('img')!;
-  const all = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-zoom]'));
-  let i = 0;
-  const show = (n: number) => {
-    i = (n + all.length) % all.length;
-    img.src = all[i].dataset.zoom!;
-    img.alt = all[i].querySelector('img')!.alt;
-  };
-  all.forEach((b, n) => b.addEventListener('click', () => { show(n); box.showModal(); }));
-  box.addEventListener('click', () => box.close());
-  box.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight') show(i + 1);
-    if (e.key === 'ArrowLeft') show(i - 1);
-  });
+  const box = document.querySelector<HTMLDialogElement>('[data-gallery]');
+  if (box) {
+    const $ = <T extends HTMLElement>(q: string) => box.querySelector<T>(q)!;
+    const grid = $('[data-grid]'), single = $('[data-single]'), count = $('[data-count]'), big = $<HTMLImageElement>('[data-big]');
+    const thumbs = Array.from(grid.querySelectorAll('img'));
+    let i = 0;
+    const showGrid = () => { single.hidden = true; grid.hidden = false; count.textContent = `${thumbs.length} photos`; };
+    const show = (n: number) => {
+      i = (n + thumbs.length) % thumbs.length;
+      big.src = thumbs[i].src;
+      big.alt = thumbs[i].alt;
+      grid.hidden = true; single.hidden = false;
+      count.textContent = `${i + 1} / ${thumbs.length}`;
+    };
+    document.querySelector('[data-open]')!.addEventListener('click', () => {
+      showGrid(); box.showModal(); box.scrollTop = 0; document.body.style.overflow = 'hidden';
+    });
+    // one step back: single photo -> grid -> entry
+    const back = () => { if (single.hidden) box.close(); else showGrid(); };
+    $('[data-back]').addEventListener('click', back);
+    box.addEventListener('cancel', (e) => { e.preventDefault(); back(); });
+    box.addEventListener('close', () => { document.body.style.overflow = ''; });
+    grid.querySelectorAll<HTMLButtonElement>('[data-zoom]').forEach((b) => b.addEventListener('click', () => show(Number(b.dataset.zoom))));
+    single.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) => b.addEventListener('click', () => show(i + Number(b.dataset.step))));
+    box.addEventListener('keydown', (e) => {
+      if (single.hidden) return;
+      if (e.key === 'ArrowRight') show(i + 1);
+      if (e.key === 'ArrowLeft') show(i - 1);
+    });
+  }
 </script>
