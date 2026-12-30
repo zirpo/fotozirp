@@ -1,11 +1,11 @@
 /* Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif:ital,wght@0,300;0,400;0,700;1,300&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif:ital,wght@0,300;0,400;0,700;1,300&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap');
 
 @import "tailwindcss";
 
 /* Design Tokens */
 @theme {
-  --color-surface: #fcf9f8;
+  --color-surface: #ffffff;
   --color-surface-dim: #dcd9d9;
   --color-surface-container: #f0eded;
   --color-surface-container-low: #f6f3f2;
@@ -17,7 +17,7 @@
   --color-primary: #000000;
   --color-on-primary: #e5e2e1;
 
-  --font-headline: 'Noto Serif', serif;
+  --font-headline: 'Cormorant Garamond', serif;
   --font-body: 'Noto Serif', serif;
   --font-label: 'Inter', sans-serif;
 }

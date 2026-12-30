@@ -1,0 +1,22 @@
+---
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import BaseHead from './BaseHead.astro';
+import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+
+const { title } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <BaseHead title={title ? `${title} — ${SITE_TITLE}` : SITE_TITLE} description={SITE_DESCRIPTION} />
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col">
+  <Header />
+  <main class="flex-grow pt-32 pb-24 px-6 md:px-16 max-w-[1400px] mx-auto w-full">
+    <slot />
+  </main>
+  <Footer />
+</body>
+</html>

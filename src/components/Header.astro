@@ -1,18 +1,23 @@
 ---
 import { SITE_TITLE } from '../consts';
+
+const links = [
+  { href: '/notes/', label: 'Field Notes' },
+  { href: '/photos/', label: 'Photos' },
+  { href: '/about/', label: 'About' },
+];
+const path = Astro.url.pathname;
 ---
 
-<nav class="fixed top-0 w-full z-50 bg-stone-50/80 backdrop-blur-xl flex justify-between items-center px-8 md:px-16 py-6">
-  <div></div>
-  <div class="hidden md:flex gap-12 items-center">
-    <a href="/" class="font-headline font-light tracking-tight text-stone-950 border-b border-stone-950 pb-1 no-underline">Gallery</a>
-    <a href="/about" class="font-headline font-light tracking-tight text-stone-500 hover:text-stone-900 transition-colors no-underline">About</a>
+<nav class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl flex flex-wrap justify-between items-baseline gap-y-2 px-6 md:px-16 py-5">
+  <a href="/" class="font-headline text-2xl md:text-3xl font-light tracking-tight text-on-surface no-underline">{SITE_TITLE}</a>
+  <div class="flex gap-6 md:gap-10">
+    {links.map((l) => (
+      <a
+        href={l.href}
+        aria-current={path.startsWith(l.href) ? 'page' : undefined}
+        class={`font-label text-[11px] uppercase tracking-[0.2em] pb-1 no-underline ${path.startsWith(l.href) ? 'text-on-surface border-b border-current' : 'text-on-surface-variant hover:text-on-surface'}`}
+      >{l.label}</a>
+    ))}
   </div>
-  <button class="md:hidden text-stone-900 p-2" aria-label="Menu">
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <line x1="3" y1="6" x2="21" y2="6"></line>
-      <line x1="3" y1="12" x2="21" y2="12"></line>
-      <line x1="3" y1="18" x2="21" y2="18"></line>
-    </svg>
-  </button>
 </nav>

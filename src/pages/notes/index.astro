@@ -1,0 +1,22 @@
+---
+import Page from '../../components/Page.astro';
+import { getNotes } from '../../lib/notes';
+
+const notes = await getNotes();
+---
+
+<Page title="Field Notes">
+  <h1 class="font-headline text-4xl md:text-5xl font-light italic tracking-tight mt-0 mb-12">Field Notes</h1>
+  {notes.length === 0 && <p class="text-on-surface-variant">No entries yet.</p>}
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+    {notes.map((n) => (
+      <a href={`/notes/${n.id}/`} class="block no-underline text-on-surface">
+        <img src={n.data.cover} alt="" loading="lazy" class="w-full aspect-[3/2] object-cover" />
+        <h2 class="font-headline text-2xl font-light italic mt-3 mb-0">{n.data.title}</h2>
+        <p class="font-label text-[10px] uppercase tracking-[0.2em] text-outline m-0 mt-1">
+          {n.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}{n.data.draft && ' · Draft'}
+        </p>
+      </a>
+    ))}
+  </div>
+</Page>

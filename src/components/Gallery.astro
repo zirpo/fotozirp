@@ -4,9 +4,9 @@ import Footer from '../components/Footer.astro';
 import BaseHead from '../components/BaseHead.astro';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 
-const { posts, active = '' } = Astro.props;
+const { posts, active = 'photos' } = Astro.props;
 const sortedPosts = [...posts].sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-const categories = [{ slug: '', label: 'Alle' }, { slug: 'muelltonnen', label: 'Mülltonnen' }];
+const categories = [{ slug: 'photos', label: 'All' }, { slug: 'muelltonnen', label: 'Mülltonnen' }];
 // Note: client-side JS shuffles the DOM order on each page load
 ---
 
@@ -22,12 +22,12 @@ const categories = [{ slug: '', label: 'Alle' }, { slug: 'muelltonnen', label: '
     <!-- Hero Header -->
     <header class="mb-16 md:mb-24">
       <h1 class="text-4xl md:text-5xl font-headline font-light tracking-tighter text-on-surface leading-[0.9] italic text-center">
-        {SITE_TITLE}
+        Photos
       </h1>
       <nav class="mt-8 flex justify-center gap-8 font-label text-xs uppercase tracking-widest" aria-label="Categories">
         {categories.map((c) => (
           <a
-            href={c.slug ? `/${c.slug}/` : '/'}
+            href={`/${c.slug}/`}
             aria-current={active === c.slug ? 'page' : undefined}
             class={active === c.slug ? 'text-on-surface border-b border-current pb-1' : 'text-on-surface-variant hover:text-on-surface pb-1'}
           >{c.label}</a>

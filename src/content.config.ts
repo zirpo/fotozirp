@@ -17,4 +17,17 @@ const posts = defineCollection({
 	}),
 });
 
-export const collections = { posts };
+// Field Notes: one entry per outing
+const notes = defineCollection({
+	loader: glob({ pattern: "**/*.md", base: "./src/content/notes" }),
+	schema: z.object({
+		title: z.string(),
+		date: z.coerce.date(),
+		draft: z.boolean().default(false),
+		cover: z.string(),
+		photos: z.array(z.string()),
+		facts: z.array(z.object({ label: z.string(), text: z.string() })),
+	}),
+});
+
+export const collections = { posts, notes };

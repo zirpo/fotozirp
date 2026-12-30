@@ -1,0 +1,67 @@
+---
+// One Field Notes entry: photos left, text block right (text first on phones).
+const { note, limit, heading = 'h1' } = Astro.props;
+const { title, date, draft, cover, photos, facts } = note.data;
+const shown = limit ? [cover, ...photos.filter((p) => p !== cover)].slice(0, limit) : photos;
+const day = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const Heading = heading;
+---
+
+<article>
+  <header class="mb-10">
+    <p class="font-label text-[11px] uppercase tracking-[0.2em] text-outline m-0">
+      Field Notes · {day}{draft && ' · Draft'}
+    </p>
+    <Heading class="font-headline text-4xl md:text-6xl font-light italic tracking-tight mt-3 mb-0">{title}</Heading>
+  </header>
+
+  <div class="flex flex-col lg:flex-row gap-10 lg:gap-16">
+    <aside class="lg:order-2 lg:w-1/3">
+      <dl class="lg:sticky lg:top-28 m-0 space-y-5">
+        {facts.map((f) => (
+          <div>
+            <dt class="font-label text-[10px] uppercase tracking-[0.2em] text-outline">{f.label}</dt>
+            <dd class="m-0 mt-1 text-base leading-relaxed text-on-surface-variant">{f.text}</dd>
+          </div>
+        ))}
+      </dl>
+    </aside>
+
+    <div class="lg:order-1 lg:w-2/3">
+      <div class="grid grid-cols-2 gap-3 md:gap-4">
+        {shown.map((src, i) => (
+          <button type="button" data-zoom={src} class={`p-0 border-0 bg-transparent cursor-zoom-in ${src === cover && i === 0 ? 'col-span-2' : ''}`}>
+            <img src={src} alt={`${title}, frame ${photos.indexOf(src) + 1}`} loading="lazy" class="w-full block" />
+          </button>
+        ))}
+      </div>
+      {limit && (
+        <p class="mt-6 mb-0">
+          <a href={`/notes/${note.id}/`} class="font-label text-[11px] uppercase tracking-[0.2em] text-on-surface">All {photos.length} frames →</a>
+        </p>
+      )}
+    </div>
+  </div>
+
+  <dialog id="zoom" class="m-auto p-0 border-0 bg-transparent backdrop:bg-white/95 cursor-zoom-out">
+    <img alt="" class="block max-w-[94vw] max-h-[92vh]" />
+  </dialog>
+</article>
+
+<script>
+  const box = document.getElementById('zoom') as HTMLDialogElement;
+  const img = box.querySelector('img')!;
+  const all = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-zoom]'));
+  let i = 0;
+  const show = (n: number) => {
+    i = (n + all.length) % all.length;
+    img.src = all[i].dataset.zoom!;
+    img.alt = all[i].querySelector('img')!.alt;
+  };
+  all.forEach((b, n) => b.addEventListener('click', () => { show(n); box.showModal(); }));
+  box.addEventListener('click', () => box.close());
+  box.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') show(i + 1);
+    if (e.key === 'ArrowLeft') show(i - 1);
+  });
+</script>
