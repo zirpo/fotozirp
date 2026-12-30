@@ -22,6 +22,3 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
-
-# local preview only, goes to R2 at go-live
-public/notes/
