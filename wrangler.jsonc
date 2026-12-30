@@ -1,0 +1,8 @@
+{
+  // Static Astro site. With this file present, Cloudflare no longer runs its
+  // auto-setup (which installs the newest adapter and requires a newer Astro).
+  "name": "zirpography",
+  "compatibility_date": "2026-04-01",
+  "build": { "command": "npm run build" },
+  "assets": { "directory": "./dist" }
+}
