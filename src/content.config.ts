@@ -8,6 +8,7 @@ const posts = defineCollection({
 		title: z.string(),
 		date: z.coerce.date(),
 		image: z.string(),
+		category: z.string().optional(),
 		camera: z.string().optional(),
 		lens: z.string().optional(),
 		iso: z.union([z.string(), z.number()]).optional(),
