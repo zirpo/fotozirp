@@ -6,7 +6,7 @@ import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 
 const { posts, active = 'photos' } = Astro.props;
 const sortedPosts = [...posts].sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-const categories = [{ slug: 'photos', label: 'Selected' }, { slug: 'muelltonnen', label: 'Mülltonnen' }];
+const categories = [{ slug: 'photos', label: 'Selected' }, { slug: 'muelltonnen', label: 'Kerbside Romance' }];
 // Note: client-side JS shuffles the DOM order on each page load
 ---
 

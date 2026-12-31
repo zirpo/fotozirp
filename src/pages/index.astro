@@ -9,7 +9,7 @@ const [latest] = await getNotes();
 const posts = (await getCollection('posts')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const bins = await getBins();
 const tiles = [
-  { href: '/muelltonnen/', label: 'Mülltonnen', count: bins.length, image: bins.find((p) => !p.data.image.endsWith(latest?.data.cover.split('/').pop() ?? '-'))?.data.image },
+  { href: '/muelltonnen/', label: 'Kerbside Romance', count: bins.length, image: bins.find((p) => !p.data.image.endsWith(latest?.data.cover.split('/').pop() ?? '-'))?.data.image },
   { href: '/photos/', label: 'Selected', count: posts.length, image: posts.find((p) => p.data.category !== 'muelltonnen')?.data.image },
 ];
 ---
