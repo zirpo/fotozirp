@@ -33,7 +33,6 @@ photos:
 bins:
   - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/archive/colorful-analog/colourful_analog_7.webp"
   - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/archive/colorful-analog/colourful_analog_15.webp"
-  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/archive/colorful-analog/colourful_analog_17.webp"
 facts:
   - label: "What"
     text: "Look at that: it is analog and it has colour. Nice."
