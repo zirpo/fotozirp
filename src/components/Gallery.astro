@@ -127,7 +127,12 @@ const categories = [{ slug: 'photos', label: 'Selected' }, { slug: 'muelltonnen'
       if (post.lens) parts.push(post.lens);
       const settings = [post.aperture, post.shutter, post.iso ? `ISO ${post.iso}` : ''].filter(Boolean);
       if (settings.length) parts.push(settings.join(' · '));
-      document.getElementById('lb-meta').innerHTML = parts.map(p => `<span>${p}</span>`).join('');
+      const meta = document.getElementById('lb-meta');
+      meta.replaceChildren(...parts.map(p => {
+        const span = document.createElement('span');
+        span.textContent = p;
+        return span;
+      }));
     }
 
     // Shuffle gallery on each page load
