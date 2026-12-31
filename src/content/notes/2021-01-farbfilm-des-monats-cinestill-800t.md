@@ -1,0 +1,37 @@
+---
+title: "Colour Film of the Month: CineStill 800T"
+date: 2021-01-26
+archive: true
+cover: "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/archive/farbfilm-des-monats-cinestill-800t/7878BDAF-8C47-4EF3-96D9-A32B48F6D81A-13219-000006A297501F34.webp"
+photos:
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/archive/farbfilm-des-monats-cinestill-800t/7878BDAF-8C47-4EF3-96D9-A32B48F6D81A-13219-000006A297501F34.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/archive/farbfilm-des-monats-cinestill-800t/RDM_JAN_22.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/archive/farbfilm-des-monats-cinestill-800t/RDM_JAN_21.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/archive/farbfilm-des-monats-cinestill-800t/RDM_JAN_20.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/archive/farbfilm-des-monats-cinestill-800t/RDM_JAN_19.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/archive/farbfilm-des-monats-cinestill-800t/RDM_JAN_18.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/archive/farbfilm-des-monats-cinestill-800t/RDM_JAN_17.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/archive/farbfilm-des-monats-cinestill-800t/RDM_JAN_16.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/archive/farbfilm-des-monats-cinestill-800t/RDM_JAN_15.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/archive/farbfilm-des-monats-cinestill-800t/RDM_JAN_14.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/archive/farbfilm-des-monats-cinestill-800t/RDM_JAN_13.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/archive/farbfilm-des-monats-cinestill-800t/RDM_JAN_12.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/archive/farbfilm-des-monats-cinestill-800t/RDM_JAN_11.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/archive/farbfilm-des-monats-cinestill-800t/RDM_JAN_10.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/archive/farbfilm-des-monats-cinestill-800t/RDM_JAN_09.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/archive/farbfilm-des-monats-cinestill-800t/RDM_JAN_08.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/archive/farbfilm-des-monats-cinestill-800t/RDM_JAN_07.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/archive/farbfilm-des-monats-cinestill-800t/RDM_JAN_06.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/archive/farbfilm-des-monats-cinestill-800t/RDM_JAN_05.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/archive/farbfilm-des-monats-cinestill-800t/RDM_JAN_04.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/archive/farbfilm-des-monats-cinestill-800t/RDM_JAN_03.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/archive/farbfilm-des-monats-cinestill-800t/RDM_JAN_02.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/archive/farbfilm-des-monats-cinestill-800t/RDM_JAN_01.webp"
+facts:
+  - label: "What"
+    text: "Evenings at stations and in parks in the January cold, without any experience. What would have helped: two pairs of socks, a proper light meter, taking my time, checking settings twice and taking notes."
+  - label: "Camera"
+    text: "Fujica AX-5 · Porst Color Reflex 50mm"
+  - label: "Film"
+    text: "CineStill 800T"
+---

@@ -1,0 +1,38 @@
+---
+title: "Lenin im Pott"
+date: 2020-06-20
+archive: true
+cover: "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/archive/lenin-im-pott/lenin_020.webp"
+photos:
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/archive/lenin-im-pott/lenin_01.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/archive/lenin-im-pott/lenin_02.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/archive/lenin-im-pott/lenin_03.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/archive/lenin-im-pott/lenin_04.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/archive/lenin-im-pott/lenin_05.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/archive/lenin-im-pott/lenin_06.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/archive/lenin-im-pott/lenin_07.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/archive/lenin-im-pott/lenin_08.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/archive/lenin-im-pott/lenin_09.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/archive/lenin-im-pott/lenin_010.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/archive/lenin-im-pott/lenin_011.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/archive/lenin-im-pott/lenin_012.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/archive/lenin-im-pott/lenin_013.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/archive/lenin-im-pott/lenin_014.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/archive/lenin-im-pott/lenin_015.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/archive/lenin-im-pott/lenin_016.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/archive/lenin-im-pott/lenin_017.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/archive/lenin-im-pott/lenin_018.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/archive/lenin-im-pott/lenin_019.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/archive/lenin-im-pott/lenin_020.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/archive/lenin-im-pott/lenin_021.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/archive/lenin-im-pott/lenin_022.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/archive/lenin-im-pott/lenin_023.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/archive/lenin-im-pott/lenin_024.webp"
+facts:
+  - label: "What"
+    text: "The unveiling of a Lenin statue outside the MLPD headquarters in Gelsenkirchen."
+  - label: "Camera"
+    text: "Zorki 4 · Porst CR7 · Fujifilm X-T20"
+  - label: "Learned"
+    text: "One camera is better than two, and three is right out."
+---
