@@ -26,6 +26,10 @@ const notes = defineCollection({
 		draft: z.boolean().default(false),
 		cover: z.string(),
 		photos: z.array(z.string()),
+		// frames of this entry that also belong on /muelltonnen/
+		bins: z.array(z.string()).default([]),
+		// entry from the archive: only month and year are known
+		archive: z.boolean().default(false),
 		facts: z.array(z.object({ label: z.string(), text: z.string() })),
 	}),
 });

@@ -1,8 +1,8 @@
 ---
-import { getCollection } from 'astro:content';
+import { getBins } from '../lib/bins';
 import Gallery from '../components/Gallery.astro';
 
-const posts = await getCollection('posts', ({ data }) => data.category === 'muelltonnen');
+const posts = await getBins();
 ---
 
 <Gallery posts={posts} active="muelltonnen" />

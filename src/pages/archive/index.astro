@@ -1,0 +1,6 @@
+---
+import NoteList from '../../components/NoteList.astro';
+import { getArchive } from '../../lib/notes';
+---
+
+<NoteList title="Archive" base="/archive/" notes={await getArchive()} />

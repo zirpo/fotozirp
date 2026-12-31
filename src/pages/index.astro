@@ -3,10 +3,11 @@ import { getCollection } from 'astro:content';
 import Page from '../components/Page.astro';
 import NoteEntry from '../components/NoteEntry.astro';
 import { getNotes } from '../lib/notes';
+import { getBins } from '../lib/bins';
 
 const [latest] = await getNotes();
 const posts = (await getCollection('posts')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-const bins = posts.filter((p) => p.data.category === 'muelltonnen');
+const bins = await getBins();
 const tiles = [
   { href: '/muelltonnen/', label: 'Mülltonnen', count: bins.length, image: bins.find((p) => !p.data.image.endsWith(latest?.data.cover.split('/').pop() ?? '-'))?.data.image },
   { href: '/photos/', label: 'All Photos', count: posts.length, image: posts.find((p) => p.data.category !== 'muelltonnen')?.data.image },

@@ -2,17 +2,18 @@
 // One Field Notes entry: photos left, text block right (text first on phones).
 const { note, linkTitle = false, heading = 'h1' } = Astro.props;
 const { title, date, draft, cover, photos, facts } = note.data;
-const day = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const { archive } = note.data;
+const day = date.toLocaleDateString('en-GB', { day: archive ? undefined : 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const Heading = heading;
 ---
 
 <article>
   <header class="mb-10">
     <p class="font-label text-[11px] uppercase tracking-[0.2em] text-outline m-0">
-      Field Notes · {day}{draft && ' · Draft'}
+      {archive ? 'Archive' : 'Field Notes'} · {day}{draft && ' · Draft'}
     </p>
     <Heading class="font-headline text-4xl md:text-6xl font-light italic tracking-tight mt-3 mb-0">
-      {linkTitle ? <a href={`/notes/${note.id}/`} class="no-underline text-on-surface">{title}</a> : title}
+      {linkTitle ? <a href={`/${archive ? 'archive' : 'notes'}/${note.id}/`} class="no-underline text-on-surface">{title}</a> : title}
     </Heading>
   </header>
 

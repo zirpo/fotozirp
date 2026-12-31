@@ -1,0 +1,14 @@
+---
+import Page from '../../components/Page.astro';
+import NoteEntry from '../../components/NoteEntry.astro';
+import { getArchive } from '../../lib/notes';
+
+export async function getStaticPaths() {
+  return (await getArchive()).map((note) => ({ params: { slug: note.id }, props: { note } }));
+}
+const { note } = Astro.props;
+---
+
+<Page title={note.data.title}>
+  <NoteEntry note={note} />
+</Page>
