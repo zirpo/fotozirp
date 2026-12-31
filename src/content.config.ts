@@ -7,7 +7,8 @@ const posts = defineCollection({
 	schema: z.object({
 		title: z.string(),
 		date: z.coerce.date(),
-		image: z.string(),
+		// full URL, or /path in local previews; anything else would be a broken image
+		image: z.string().regex(/^(https:\/\/|\/)/),
 		category: z.string().optional(),
 		camera: z.string().optional(),
 		lens: z.string().optional(),
