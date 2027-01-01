@@ -57,7 +57,7 @@ const categories = [{ slug: 'photos', label: 'Selected' }, { slug: 'muelltonnen'
   <Footer />
 
   <!-- Lightbox Overlay -->
-  <div id="lightbox" class="fixed inset-0 z-[100] bg-surface hidden flex-col" role="dialog" aria-modal="true">
+  <div id="lightbox" data-posts={JSON.stringify(sortedPosts.map(p => ({ title: p.data.title, image: p.data.image, camera: p.data.camera || '', lens: p.data.lens || '', aperture: p.data.aperture || '', shutter: p.data.shutter || '', iso: p.data.iso || '' })))} class="fixed inset-0 z-[100] bg-surface hidden flex-col" role="dialog" aria-modal="true">
     <!-- Top bar: close + title -->
     <div class="flex items-center justify-between px-8 md:px-16 py-6">
       <button id="lb-close" class="font-label text-xs uppercase tracking-widest text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer bg-transparent border-none" aria-label="Close">
@@ -91,9 +91,12 @@ const categories = [{ slug: 'photos', label: 'Selected' }, { slug: 'muelltonnen'
   </div>
 
   <!-- Lightbox Script -->
-  <script is:inline define:vars={{ posts: sortedPosts.map(p => ({ title: p.data.title, image: p.data.image, camera: p.data.camera || '', lens: p.data.lens || '', aperture: p.data.aperture || '', shutter: p.data.shutter || '', iso: p.data.iso || '' })) }}>
-    let currentIndex = 0;
+  <script>
+    // @ts-nocheck
+    // Data comes from a data attribute, not an inline script, so the CSP can forbid inline scripts.
     const lb = document.getElementById('lightbox');
+    const posts = JSON.parse(lb.dataset.posts);
+    let currentIndex = 0;
 
     function openLightbox(index) {
       currentIndex = parseInt(index);
