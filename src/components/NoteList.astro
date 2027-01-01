@@ -8,5 +8,5 @@ const { title, base, notes } = Astro.props;
 <Page title={title}>
   <h1 class="font-headline text-4xl md:text-5xl font-light italic tracking-tight mt-0 mb-12">{title}</h1>
   {notes.length === 0 && <p class="text-on-surface-variant">No entries yet.</p>}
-  <NoteCards base={base} notes={notes} />
+  <NoteCards base={base} notes={notes}><slot /></NoteCards>
 </Page>

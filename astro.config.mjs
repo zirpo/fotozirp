@@ -7,6 +7,7 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
 	site: 'https://zirpography.zirpozett.workers.dev',
 	integrations: [sitemap()],
+	redirects: { '/photos': '/archive/limbo/' },
 	vite: {
 		// no inlined scripts: the CSP in public/_headers only allows script files
 		build: { assetsInlineLimit: 0 },

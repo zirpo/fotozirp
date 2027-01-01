@@ -1,6 +1,17 @@
 ---
 import NoteList from '../../components/NoteList.astro';
 import { getArchive } from '../../lib/notes';
+import { getLimbo } from '../../lib/limbo';
+
+const limbo = (await getLimbo()).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
 
-<NoteList title="Archive" base="/archive/" notes={await getArchive()} />
+<NoteList title="Archive" base="/archive/" notes={await getArchive()}>
+  {limbo.length > 0 && (
+    <a href="/archive/limbo/" class="block no-underline text-on-surface">
+      <img src={limbo[0].data.image} alt="" loading="lazy" class="w-full aspect-[3/2] object-cover" />
+      <h2 class="font-headline text-2xl font-light italic mt-3 mb-0">Limbo</h2>
+      <p class="font-label text-[10px] uppercase tracking-[0.2em] text-outline m-0 mt-1">Unsorted · {limbo.length} photos</p>
+    </a>
+  )}
+</NoteList>

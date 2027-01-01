@@ -1,0 +1,6 @@
+---
+import Gallery from '../../components/Gallery.astro';
+import { getLimbo } from '../../lib/limbo';
+---
+
+<Gallery posts={await getLimbo()} title="Limbo" intro="Survivors from the archive. Never really chosen, not yet deleted." />

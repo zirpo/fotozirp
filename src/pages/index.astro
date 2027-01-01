@@ -1,17 +1,16 @@
 ---
-import { getCollection } from 'astro:content';
 import Page from '../components/Page.astro';
 import NoteEntry from '../components/NoteEntry.astro';
 import NoteCards from '../components/NoteCards.astro';
-import { getNotes } from '../lib/notes';
+import { getNotes, getArchive } from '../lib/notes';
 import { getBins } from '../lib/bins';
 
 const [latest, ...older] = await getNotes();
-const posts = (await getCollection('posts')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const archive = await getArchive();
 const bins = await getBins();
 const tiles = [
-  { href: '/muelltonnen/', label: 'Kerbside Romance', count: bins.length, image: bins.find((p) => !p.data.image.endsWith(latest?.data.cover.split('/').pop() ?? '-'))?.data.image },
-  { href: '/photos/', label: 'Selected', count: posts.length, image: posts.find((p) => p.data.category !== 'muelltonnen')?.data.image },
+  { href: '/muelltonnen/', label: 'Kerbside Romance', count: `${bins.length} photos`, image: bins.find((p) => !p.data.image.endsWith(latest?.data.cover.split('/').pop() ?? '-'))?.data.image },
+  { href: '/archive/', label: 'Archive', count: `${archive.length} entries`, image: archive[0]?.data.cover },
 ];
 ---
 
@@ -35,7 +34,7 @@ const tiles = [
           {t.image && <img src={t.image} alt="" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />}
         </div>
         <h2 class="font-headline text-3xl font-light italic mt-4 mb-0">{t.label}</h2>
-        <p class="font-label text-[10px] uppercase tracking-[0.2em] text-outline m-0 mt-1">{t.count} photos</p>
+        <p class="font-label text-[10px] uppercase tracking-[0.2em] text-outline m-0 mt-1">{t.count}</p>
       </a>
     ))}
   </section>
