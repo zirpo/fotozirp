@@ -2,10 +2,11 @@
 import { getCollection } from 'astro:content';
 import Page from '../components/Page.astro';
 import NoteEntry from '../components/NoteEntry.astro';
+import NoteCards from '../components/NoteCards.astro';
 import { getNotes } from '../lib/notes';
 import { getBins } from '../lib/bins';
 
-const [latest] = await getNotes();
+const [latest, ...older] = await getNotes();
 const posts = (await getCollection('posts')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const bins = await getBins();
 const tiles = [
@@ -16,6 +17,16 @@ const tiles = [
 
 <Page>
   {latest && <NoteEntry note={latest} linkTitle />}
+
+  {older.length > 0 && (
+    <section class="mt-28">
+      <div class="flex justify-between items-baseline gap-4 mb-8">
+        <h2 class="font-headline text-3xl font-light italic m-0">Earlier Field Notes</h2>
+        <a href="/notes/" class="font-label text-[11px] uppercase tracking-[0.2em] no-underline hover:underline underline-offset-4 text-on-surface">More →</a>
+      </div>
+      <NoteCards base="/notes/" notes={older.slice(0, 3)} />
+    </section>
+  )}
 
   <section class="mt-28 grid md:grid-cols-2 gap-6 md:gap-10">
     {tiles.map((t) => (
