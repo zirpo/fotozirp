@@ -1,6 +1,4 @@
 // @ts-check
-
-import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
@@ -8,8 +6,10 @@ import { defineConfig } from 'astro/config';
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://zirpography.zirpozett.workers.dev',
-	integrations: [mdx(), sitemap()],
+	integrations: [sitemap()],
 	vite: {
+		// no inlined scripts: the CSP in public/_headers only allows script files
+		build: { assetsInlineLimit: 0 },
 		plugins: [tailwindcss()],
 	},
 });
