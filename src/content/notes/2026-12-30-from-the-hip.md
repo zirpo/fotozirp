@@ -1,0 +1,42 @@
+---
+title: "From the Hip"
+date: 2026-12-30
+draft: false
+cover: "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/notes/2026-12-30/DSCF3380.webp"
+photos:
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/notes/2026-12-30/DSCF3380.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/notes/2026-12-30/DSCF3384.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/notes/2026-12-30/DSCF3389.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/notes/2026-12-30/DSCF3391.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/notes/2026-12-30/DSCF3392.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/notes/2026-12-30/DSCF3399.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/notes/2026-12-30/DSCF3404.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/notes/2026-12-30/DSCF3405.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/notes/2026-12-30/DSCF3408.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/notes/2026-12-30/DSCF3410.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/notes/2026-12-30/DSCF3417.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/notes/2026-12-30/DSCF3420.webp"
+bins:
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/notes/2026-12-30/DSCF3391.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/notes/2026-12-30/DSCF3408.webp"
+  - "https://pub-e119e303eeef46189fc4d26654185a12.r2.dev/notes/2026-12-30/DSCF3410.webp"
+facts:
+  - label: "Not really a walk"
+    text: "I simply had the camera with me when I took my Leica in for a complete overhaul."
+  - label: "What went better"
+    text: "A step up from the first outing: this time I had the exposure compensation set right, and I was more confident handling the camera."
+  - label: "What I tried"
+    text: "Looking for frames in the tram, at the station and at the bus stop, and shooting from the hip some of the time."
+  - label: "Next time"
+    text: "Focus on one theme, and use spot metering for static subjects, like bins."
+  - label: "The habit I want"
+    text: "More public transport, more strolls, and ideally never without a camera."
+  - label: "Simulation"
+    text: "Acros with yellow filter."
+  - label: "Camera"
+    text: "Fujifilm X-T4 · TTArtisan 23mm f/1.4 (manual)"
+  - label: "Settings"
+    text: "ISO 800 · exposure compensation −0.7 · multi-segment metering"
+  - label: "Frames"
+    text: "I shot 44 frames and show twelve, only the better ones."
+---
